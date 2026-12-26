@@ -1,0 +1,112 @@
+{
+const D=`اختار البوابة الأحسن وكبّر جيشك=Pick the best gate and grow your army
+لوّن كل المربعات بأقل حركات=Paint all squares in the fewest moves
+اسحب لتوصل النجمة=Swipe to reach the star
+افتح كل المربعات بدون ألغام=Open every square without mines
+. جيشك =. Army 
+ والعدو = vs enemy 
+جولة=Round
+اضغط وضل ساحب السكين فوق الفاكهة. ابعد عن القنابل=Hold and swipe the knife over fruit. Avoid bombs
+صخور كبيرة=Big rocks
+مطر صخور=Rock rain
+صخور من الجوانب=Side rocks
+: ادفعها بالدرع 25 ثانية=: push them with the shield for 25 seconds
+اضغط أنبوب لتختاره، وبعدين أنبوب ثاني لتصب فيه. بتصب فوق نفس اللون أو بأنبوب فاضي. اجمع كل لون لحاله.=Tap a tube, then another to pour onto the same color or an empty tube. Sort each color.
+اضغط السيارة لتطلع باتجاه مقدمتها. بتطلع بس إذا طريقها فاضي=Tap a car to drive it out. Its path must be clear
+اكبس لتنزّل المكعب فوق اللي تحته=Tap to drop the block onto the one below
+الهدف تلوّن كل المربعات. اضغط مربع بنفس صف البطاطا أو عمودها، فبتمشي لعنده وبتلوّن طريقها=Paint all squares. Tap one in the potato's row or column
+اسحب واقطع الشارع 3 مرات=Swipe and cross the road 3 times
+بدّل حبتين جنب بعض عشان تصف 3 متشابهين أو أكثر=Swap neighbors to line up 3 or more
+اختار لون، فبتكبر البقعة من الزاوية اللي فوق عالشمال. لوّن كل اللوحة=Pick a color to grow from the top left. Fill the board
+انقل كل الأقراص للعمود اليمين. اضغط عمود لترفع القرص، وعمود ثاني لتحطه. ممنوع قرص كبير فوق صغير=Move all discs to the right peg. No big disc on a small one
+حرّك إصبعك واطلع لأعلى ما بتقدر=Move your finger and climb
+التقط الهدايا: 🔫 طلقات أكثر، ⚡ أسرع، ❤ حياة=Catch gifts: 🔫 more shots, ⚡ faster, ❤ life
+اكبس لتنط. اللعبة ما بتخلص وبتتسارع=Tap to jump. It never ends and speeds up
+ارسم خط يحمي الكلب وارفع إصبعك. النحل رح يحاول يدفشه=Draw a line to protect the dog, then lift
+ادمج المتشابه ليطلع لفل أعلى. كل رسمة بتعطيك مصاري=Merge twins to level up. Each item earns money
+اسحب لفوق وشوف الخط المنقط، وبعدين ارفع إصبعك=Drag up, follow the dots, then release
+ارمي كل السكاكين بدون ما تضرب سكينة بسكينة=Throw all knives without hitting another
+حرّك إصبعك وارفعه لتنزّل الفاكهة. كل فاكهتين متشابهتين بيصيروا أكبر=Move and lift to drop fruit. Twins merge into bigger ones
+حرّك إصبعك لتسبح. كول الأصغر منك أو قدّك، واهرب من اللي عليه ⚠=Move to swim. Eat your size or smaller, flee ⚠
+اضغط الحوض لتزرع (2)، وكمان مرة لتسقي. ولما تهرب البطاطا امسكها بإصبعك=Tap a plot to plant (2), again to water. Catch runaway potatoes
+اضغط بالبحر لترمي الصنارة، وكمان مرة لترفعها. بعدين اضغط الزبون اللي بدو سمكتك=Tap the sea to cast, again to reel. Then tap a customer
+نسخة 3: =v3: 
+مبروك! فزت ووصلت البطيخة. نقاطك=You won with a watermelon! Score
+أكلتك سمكة أكبر. نقاطك=A bigger fish ate you. Score
+تطورت! صرت=Evolved into
+: سمك أكبر!=: bigger fish!
+الجولة=Round
+فرّغت السلة=Basket emptied
+فرّغ السلة=Empty basket
+السلة مليانة=Basket full
+الزبون زعل وراح=Customer left angry
+ما معك مصاري=Not enough money
+الكلب مسكها=Dog caught it
+بذور أندر=Rare seeds
+اشتري بذرة=Buy seed
+طوّر البذرة=Upgrade seed
+ضاعف الدخل=Boost income
+ضيف بذرة=Add seed
+تطوير البذرة=Seed upgrade
+كل ثانيتين=Every 2s
+أقل عدد ممكن=Minimum
+ما بتعمل 3!=No match!
+حركات باقية=Moves left
+سلّات=Baskets
+رميات=Throws
+محاولات=Tries
+فواكه=Fruit
+مكعبات=Blocks
+حركات=Moves
+النقاط=Score
+نقاطك=Score
+عبرت=Crossed
+اصمد=Survive
+باقي=Left
+حياة=Lives
+خلصت=Game over
+خسرت=You lost
+ربحت=You win
+اصطاد =Catch 
+ أول= first
+صدت=Caught
+تطوّرت!=Upgraded!
+هربت!=Escaped!
+مسكت=Caught
+المرحلة=Stage
+لفل=Lv
+الأفضل=Best
+التالي=Next
+المضاعف=Boost
+مضاعف=Boost
+بذرة=Seed
+صنارة=Rod
+مطعم=Restaurant
+سلة=Basket
+كراسي=Seats
+خطافات=Hooks
+سياج=Fence
+كلاب=Dogs
+أرض=Land
+كامل=Max
+سمك=fish
+من=of
+سردين=Sardine
+المهرج=Clownfish
+الجرّاح=Surgeonfish
+المنفوخ=Puffer
+التونة=Tuna
+أبو سيف=Swordfish
+القرش=Shark
+الحوت=Whale
+برتقالي=Orange fish
+أزرق=Blue fish
+ذهبي=Goldfish
+وحش الأعماق=Deep monster`.split('\n').map(l=>l.split('=')).sort((a,b)=>b[0].length-a[0].length);
+const T=t=>en&&/[\u0600-\u06ff]/.test(t)?D.reduce((s,[a,b])=>s.split(a).join(b),t):t;
+const ft=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(t,...r){return ft.call(this,typeof t=='string'?T(t):t,...r)};
+const walk=()=>{const w=document.createTreeWalker($('stage'),4);let n;while(n=w.nextNode()){const v=T(n.nodeValue);if(v!=n.nodeValue)n.nodeValue=v}};
+new MutationObserver(walk).observe($('stage'),{childList:true,subtree:true,characterData:true});
+'Fruit slicer,Balloon guard,Maze,Dark maze,Color sort,Traffic jam,Block tower,Army gates,Floor painter,Road crossing,Sweet match,Color flood,Tower of Hanoi,Minesweeper,Potato jump,Space battle,Hurdle run,Save the dog,Merge and build,Basket shot,Knife throw'.split(',').forEach((n,i)=>games[21+i][3]=n);
+render();
+}
