@@ -33,7 +33,7 @@ if(d<(R+r)*.68){if(can){const k=time-last<1800;combo=k?combo+1:1;last=time;const
 if(me.t==7&&pts>=cyc*240+240){cyc++;sc=1+Math.min(cyc,3)*.15;me.t=0;a.length=0;safe=2500;banner=2200;bangText='الجولة '+(cyc+1)+': سمك أكبر!';[523,659,784,1047].forEach((f,i)=>later(()=>beep(f,.18,'triangle'),i*100));eaten=true;return false}if(me.t<7&&pts>=cyc*240+need[me.t+1]){me.t++;banner=1800;bangText='تطورت! صرت '+K[me.t][3];burst(me.x,me.y,'#ffe066',40);[523,659,784].forEach((f,i)=>later(()=>beep(f,.15,'triangle'),i*90))}return false}else if(safe<0)dead=true}
 fish(o.t,o.x,y,o.d,o.t>me.t&&d<R+r+30?1:0,o.ph);if(!can&&o.x>0&&o.x<360)txt(g,'⚠',o.x,y-r-4,14);return o.x>-170&&o.x<530});
 me.m=Math.max(near?.6:0,me.m-dt/250);if(safe<0||time%200<120)fish(me.t,me.x,me.y,me.d,me.m*Math.abs(Math.sin(time/70)),0,true);
-fx=fx.filter(p=>{p.l-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.n){g.fillStyle='#fff';g.font='800 18px sans-serif';g.fillText(p.n,p.x,p.y)}else dot(p.x,p.y,p.r*p.l/700,p.c);return p.l>0});
+fx=fx.filter(p=>{p.l-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.n){g.fillStyle='#fff';g.font='800 18px sans-serif';g.fillText(p.n,p.x,p.y)}else dot(p.x,p.y,Math.max(0,p.r*p.l/700),p.c);return p.l>0});
 rect(g,10,10,340,14,'#0006');const lo=cyc*240+need[me.t],hiv=cyc*240+(need[me.t+1]??240);rect(g,12,12,336*Math.max(0,Math.min(1,(pts-lo)/(hiv-lo))),10,'#ffd43b');g.fillStyle='#fff';g.font='800 16px sans-serif';g.textAlign='center';g.fillText(K[me.t][3]+' | جولة '+(cyc+1)+' | النقاط '+pts+(combo>=3&&time-last<1800?' | ×2 🔥':''),180,42);if(banner>0){g.font='800 28px sans-serif';g.fillText(bangText,180,120)}
 if(dead){burst(me.x,me.y,'#ff6b6b',20);return over('أكلتك سمكة أكبر. نقاطك: '+pts)}});
 help('حرّك إصبعك لتسبح. كول الأصغر منك أو قدّك، واهرب من اللي عليه ⚠');say('')}
