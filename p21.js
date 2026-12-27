@@ -1,0 +1,13 @@
+function wordGame(){const W='مدرسة مكتبة حديقة سيارة طيارة تفاحة بطاطا ليمون عصفور مفتاح شباك كرسي طاولة قلم دفتر جزيرة صحراء مدينة مطبخ سفينة غزالة زرافة حمامة فراشة نافذة وسادة ملعقة بطيخة خيمة شمعة ساعة هاتف خروف حصان ثعلب'.split(' ').filter(w=>w.length==5),norm=s=>s.replace(/[أإآ]/g,'ا').replace(/ى/g,'ي');
+const a=norm(W[rnd(W.length)]),tries=[7,6,5][L],keys={};let row=0,word='',fin=false;
+$('area').innerHTML='<div></div>';const box=$('area').firstChild;box.style.cssText='display:grid;grid-template-columns:repeat(5,52px);gap:6px;justify-content:center';
+const cells=[...Array(tries*5)].map(()=>{const d=document.createElement('div');d.style.cssText='height:52px;border-radius:12px;border:3px solid var(--ink);background:var(--card);font-size:26px;font-weight:800;line-height:46px';box.append(d);return d});
+const color={g:'#2f9e44',y:'#fab005',r:'#c92a2a'};
+const paint=(el,c)=>{el.style.background=color[c];el.style.color='#fff';el.dataset.c=c};
+const check=()=>{if(word.length<5)return say('كمّل 5 حروف');const t=norm(word),res=Array(5).fill('r'),left={};for(let i=0;i<5;i++)if(t[i]==a[i])res[i]='g';else left[a[i]]=(left[a[i]]||0)+1;for(let i=0;i<5;i++)if(res[i]!='g'&&left[t[i]]){res[i]='y';left[t[i]]--}
+res.forEach((c,i)=>{paint(cells[row*5+i],c);const k=keys[t[i]];if(k&&k.dataset.c!='g'&&!(c=='r'&&k.dataset.c=='y'))paint(k,c)});
+if(t==a){fin=true;win();say('ربحت! الكلمة: '+a)}else if(++row==tries){fin=true;lose();say('خسرت، الكلمة كانت: '+a)}else{beep(400);say('جرّب كمان مرة')}word=''};
+const press=k=>{if(fin)return;if(k=='تأكيد')return check();if(k=='مسح')word=word.slice(0,-1);else if(word.length<5){word+=k;beep(600,.03)}for(let i=0;i<5;i++)cells[row*5+i].textContent=word[i]||''};
+['ضصثقفغعهخحج','شسيبلاتنمكط','ذئءؤرىةوزظد',['مسح','تأكيد']].forEach(r=>{const d=document.createElement('div');d.style.cssText='display:flex;direction:rtl;gap:3px;justify-content:center;margin-top:5px';[...r].forEach(k=>{const b=document.createElement('button');b.textContent=k;b.style.cssText='flex:1;min-width:0;padding:6px 0;border-width:2px;border-radius:8px;max-width:'+(k.length>1?'90px':'38px');b.onclick=()=>press(k);if(k.length==1)keys[norm(k)]=keys[norm(k)]||b;d.append(b)});$('area').append(d)});
+help('خمّن كلمة من 5 حروف. أخضر: مكانه صح، أصفر: موجود بمكان ثاني، أحمر: مش موجود');say('')}
+games.push(['كلمة السر',wordGame,svg('<rect width="40" height="40" rx="8" fill="#6741d9"/><rect x="4" y="13" width="10" height="14" rx="2" fill="#2f9e44"/><rect x="15" y="13" width="10" height="14" rx="2" fill="#fab005"/><rect x="26" y="13" width="10" height="14" rx="2" fill="#c92a2a"/>'),'Secret word']);render();
