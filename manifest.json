@@ -1,0 +1,12 @@
+{
+  "background_color": "#000000",
+  "description": "potatogo: ألعاب مجانية بالعربي تلعبها فوراً بدون تنزيل، مثل الشطرنج والأفعى و2048 وإكس أو.",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Potatogo free games",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Potatogo",
+  "start_url": "/",
+  "theme_color": "#9d7c47"
+}
