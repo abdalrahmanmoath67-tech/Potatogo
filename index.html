@@ -29,6 +29,29 @@ canvas{width:100%;border-radius:18px;background:var(--card);touch-action:none;di
 <body>
 <main>
 <h1>potatogo</h1>
+<a id="download-apk" href="./PotatoGo.apk" download>
+  تحميل تطبيق PotatoGo
+</a>
+
+<style>
+#download-apk {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--on);
+  font-family: 'Baloo Bhaijaan 2', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  padding: 10px 20px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  text-decoration: none;
+  margin: 10px 0;
+}
+
+#download-apk:active {
+  transform: scale(.93);
+}
+</style>
 <img src="logo.svg" alt="potatogo" style="width:120px">
 <button id="gear">الإعدادات</button><div id="set" hidden><p><button id="mute">الصوت شغّال</button> <button id="lang">English</button></p><p id="rl">قيّم الموقع</p><p id="stars"></p></div>
 <section id="home"><input id="q" placeholder="دوّر على لعبة" aria-label="بحث"><div class="list" id="list"></div></section>
