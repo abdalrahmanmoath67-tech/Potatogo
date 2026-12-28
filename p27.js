@@ -1,0 +1,31 @@
+{
+const paintGame=()=>{const st=S(),n=Math.min(8,4+L+((st-1)>>1)),q=cells(n),hue=(st*47)%360,walls=new Set();
+const reach=()=>{const s=new Set([0]),a=[0];for(const i of a)for(const j of[i-n,i+n,i%n?i-1:-1,i%n<n-1?i+1:-1])if(j>=0&&j<n*n&&!walls.has(j)&&!s.has(j)){s.add(j);a.push(j)}return s.size};
+const want=Math.min(Math.floor(n*n*.25),st+L*2);for(let k=0;k<200&&walls.size<want;k++){const w=1+rnd(n*n-1);if(walls.has(w))continue;walls.add(w);if(reach()!=n*n-walls.size)walls.delete(w)}
+let p=0,moves=0;const seen=new Set([0]),total=n*n-walls.size;
+const draw=()=>q.forEach((b,i)=>{b.style.background=walls.has(i)?'#3b2314':seen.has(i)?`hsl(${hue},80%,55%)`:'';b.textContent=i==p?'🥔':''});
+q.forEach((b,i)=>b.onclick=()=>{const dx=i%n-p%n,dy=(i/n|0)-(p/n|0);if(i==p||(dx&&dy)||walls.has(i)||seen.size==total)return;const step=dx?Math.sign(dx):Math.sign(dy)*n;for(let j=p+step;j!=i;j+=step)if(walls.has(j)){beep(150,.2);return}while(p!=i){p+=step;seen.add(p)}moves++;beep(400);draw();say('حركات: '+moves);if(seen.size==total)done('ربحت. حركات: '+moves)});
+help('لوّن كل المربعات. اضغط مربع بنفس الصف أو العمود، والمربعات الغامقة حيطان');draw()};
+const piano=()=>{const SONGS=[['Für Elise','76 75 76 75 76 71 74 72 69. 60 64 69 71. 64 68 71 72. 64 76 75 76 75 76 71 74 72 69.'],['Ode to Joy','64 64 65 67 67 65 64 62 60 60 62 64 64. 62 62. 64 64 65 67 67 65 64 62 60 60 62 64 62. 60 60.'],['Turkish March','71 69 68 69 72. 74 72 71 72 76. 77 76 75 76 83 81 80 81 83 81 80 81 84. 81 84.'],['Bumblebee','76 75 74 73 72 77 76 75 76 75 74 73 72 73 74 75 76 75 74 73 72 77 76 75 76 75 74 73 72 73 74 75 76. 81. 80 79 78 77 76 77 78 79 80 79 78 77 76.'],['Can-Can','62 62 64 67 66 64 69 69 69 71 66 67 64 64 64 67 66 64 62 74 73 71 69 67 66 64.'],['Mountain King','59 61 62 64 66 62 66. 65 61 65. 64 60 64. 59 61 62 64 66 62 66 71 69 66 62 66 69.']];
+const voice=(m,len,v)=>{if(muted)return;try{ac=ac||new AudioContext();ac.resume();const t=ac.currentTime,f=440*2**((m-69)/12);[[1,v,'triangle'],[2,v*.35,'sine'],[3,v*.12,'sine']].forEach(([h,a,type])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f*h;g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(a,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)})}catch(e){}};
+const play=(o,i)=>{voice(o.n,o.len*.35+.25,.28);if(i%4==0){voice(o.n-24,.6,.14);voice(o.n-17,.6,.08)}};
+const menu=()=>{stop();say(tt('اختار أول أغنية','Pick the first song'));$('area').innerHTML='';SONGS.forEach((s,k)=>{const d=document.createElement('p');d.style.direction='ltr';const a=document.createElement('button'),b=document.createElement('button');a.textContent='♫ '+s[0];b.textContent='🔊';a.onclick=()=>run(k);b.onclick=()=>{stop();s[1].split(' ').slice(0,20).forEach((w,i)=>later(()=>play({n:parseInt(w),len:1},i),i*280))};d.append(a,' ',b);$('area').append(d)})};
+const run=first=>{stop();say('');const[c,g,at]=tall(640),LINE=500,H=130;let list=[],time=0,lane=-1,song=first,count=0,sp=[.42,.5][0];
+const addSong=()=>{const name=SONGS[song][0],fast=Math.max(150,330-count*25);SONGS[song][1].split(' ').forEach(w=>{const len=w.endsWith('.')?2:1;let l;do l=rnd(4);while(l==lane);lane=l;list.push({n:parseInt(w),len,l,t:time,dur:len*fast,v:H/fast,name,i:list.length});time+=len*fast});count++;let k;do k=rnd(SONGS.length);while(k==song);song=k};addSong();
+let now=-2000,score=0,combo=0,fb='',fl=0,dead=0,bad=null,hue=rnd(360),next=0,fx=[];const v=()=>(list.find(o=>!o.done)||list.at(-1)).v;let speed=list[0].v;
+c.onpointerdown=e=>{if(dead)return;const[x,y]=at(e),l=Math.min(3,x/90|0),o=list.find(q=>!q.done);if(!o)return;const bot=LINE-(o.t-now)*speed,top=bot-o.len*H;if(y>top-50&&y<bot+70){if(l==o.l){o.done=true;combo++;const best=Math.abs(bot-LINE)<60;score+=best?2:1;fb=(best?'PERFECT':'GREAT')+(combo>2?' x'+combo:'');fl=400;fx.push({x:l*90+45,y,r:10})}else{bad={l,y};dead=1;beep(90,.6,'sawtooth')}}};
+help(tt('اضغط البلاط على الإيقاع. ما بتخلص، وبتتسارع','Tap in rhythm. Endless and faster'));
+loop(dt=>{if(!dead)now+=dt;fl-=dt;hue=(hue+dt*.012)%360;speed+=(v()-speed)*Math.min(1,dt*.002);if(time-now<3000)addSong();while(next<list.length&&list[next].t<=now){play(list[next],next);next++}
+bgr(g,640,`hsl(${hue},80%,60%)`,`hsl(${(hue+90)%360},75%,30%)`);for(let k=0;k<22;k++)gem(g,(k*83)%360,(k*137+(now+2000)*.07)%640,2+k%5,(hue+k*20)%360);for(let k=1;k<4;k++)rect(g,k*90-1,0,2,640,'#fff6');rect(g,0,LINE,360,5,'#fff');
+let title='';list.forEach(o=>{const bot=LINE-(o.t-now)*speed,h=o.len*H,top=bot-h;if(bot<0||top>660)return;if(!title&&!o.done)title=o.name;if(!o.done&&bot>LINE+120&&!dead){bad={l:o.l,y:580};dead=1;beep(90,.6,'sawtooth')}rect(g,o.l*90+2,top+3,86,h-6,o.done?'#ffffff44':o.len>1?'#3b2a8c':'#0d1033');if(!o.done)rect(g,o.l*90+8,bot-18,74,7,`hsl(${(hue+180)%360},100%,70%)`)});
+fx=fx.filter(f=>{f.r+=dt*.25;g.strokeStyle=`rgba(255,255,255,${Math.max(0,1-f.r/80)})`;g.lineWidth=5;g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.stroke();return f.r<80});
+big(g,score,180,60,48);big(g,title,180,105,18);if(now<0)big(g,Math.ceil(-now/1000),180,260,90);if(fl>0)big(g,fb,180,160,30,'#ffe066');if(bad&&dead%200<100)rect(g,bad.l*90+2,bad.y-60,86,120,'#ff2d55');
+if(dead){dead+=dt;if(dead>900)return over(tt('خسرت. نقاطك: ','You lost. Score: ')+score)}})};menu()};
+const put=(n,f)=>{const x=games.find(x=>x[0]==n);if(x)x[1]=f};put('صبّاغ الأرض',paintGame);put('بلاط البيانو',piano);
+const ENDLESS=['بلاط البيانو','دمج الفواكه','السمكة الجوعانة','مزرعة البطاطا الهاربة','مطعم البحر','دودة الحلويات','اقفز الحواجز','نط البطاطا','حرب الفضاء'];
+const tag=()=>$('name').nextElementSibling,oldStart=start;
+start=()=>{const e=ENDLESS.includes(cur[0]);if(tag())tag().style.display=e?'none':'';if(!e)return oldStart();stop();F=false;L=1;$('name').textContent=en?cur[3]||cur[0]:cur[0];$('area').innerHTML='';say('');cur[1]()};
+const SAVE={'مزرعة البطاطا الهاربة':'farm','مطعم البحر':'sea','ادمج وابني':'merge','دمج الفواكه':'fm'};
+$('re').onclick=()=>{if(!confirm(en?'Reset your progress in this game?':'بدك تمسح تقدمك بهاي اللعبة وتبدأ من الصفر؟'))return;const n=$('next');if(n)n.remove();try{localStorage.removeItem('st-'+cur[0]);if(SAVE[cur[0]])localStorage.removeItem(SAVE[cur[0]])}catch(e){}start()};
+render();
+}
