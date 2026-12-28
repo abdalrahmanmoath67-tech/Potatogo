@@ -86,5 +86,16 @@ canvas{width:100%;border-radius:18px;background:var(--card);touch-action:none;di
 <script src="p27.js"></script>
 <script src="p28.js"></script>
 <p style="text-align:center"><img src="https://visitor-badge.laobi.icu/badge?page_id=abdalrahmanmoath67.potatogo&left_text=visits" alt="عدد الزيارات" onerror="this.remove()"></p>
+<script>
+const isApp =
+  window.matchMedia('(display-mode: standalone)').matches ||
+  window.matchMedia('(display-mode: fullscreen)').matches ||
+  document.referrer.startsWith('android-app://');
+
+if (isApp) {
+  const button = document.getElementById('download-apk');
+  if (button) button.style.display = 'none';
+}
+</script>
 </body>
 </html>
