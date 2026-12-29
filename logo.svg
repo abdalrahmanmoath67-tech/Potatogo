@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-<rect width="200" height="200" rx="40" fill="#6b3fa0"/>
-<path d="M40 100C35 45 95 30 140 50C180 70 175 140 120 150C75 160 43 142 40 100Z" fill="#e0a458" stroke="#3b2314" stroke-width="6"/>
-<path d="M58 80Q70 55 100 55" fill="none" stroke="#ffd9a0" stroke-width="9" stroke-linecap="round"/>
-<circle cx="88" cy="93" r="14" fill="#fff"/><circle cx="128" cy="93" r="14" fill="#fff"/>
-<circle cx="92" cy="95" r="7" fill="#2b170b"/><circle cx="132" cy="95" r="7" fill="#2b170b"/>
-<path d="M88 120Q110 142 134 118" fill="none" stroke="#2b170b" stroke-width="6" stroke-linecap="round"/>
-<text x="100" y="185" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="bold" fill="#ffd35c">potatogo</text>
-</svg>
