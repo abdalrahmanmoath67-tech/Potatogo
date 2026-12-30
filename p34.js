@@ -22,5 +22,6 @@ new MutationObserver(()=>webCards().forEach(b=>{if(!b.querySelector('.fav'))webS
 new MutationObserver(()=>{if(cur&&$('name').textContent==cur[0]&&nm(cur)!=cur[0])$('name').textContent=nm(cur)}).observe($('name'),{childList:true});
 const pick=document.querySelector('select');if(pick){if(en){pick.value='ar';pick.onchange()}pick.closest('label').style.display='none'}
 const mine=document.createElement('button');$('back').after(' ',mine);const paintMine=()=>{mine.textContent=cur&&has(cur[0])?'★':'☆';mine.style.color=cur&&has(cur[0])?'#d99a00':''};mine.onclick=()=>{if(cur){toggle({k:cur[0]});paintMine()}};new MutationObserver(paintMine).observe($('name'),{childList:true});
-render();webCards().forEach(webStar);
+window.myCard=card;window.myGames=()=>games;
+render();webCards().forEach(webStar);window.drawCats&&drawCats();
 }
